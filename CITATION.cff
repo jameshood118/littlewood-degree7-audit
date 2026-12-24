@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+title: "Degree 7 Littlewood Polynomial Classification (128-Case Candidate Review): Clean-Room Audit"
+message: "If you use this audit repository or checkpoint data, please cite both the primary author and the verification repository."
+type: dataset
+authors:
+  - family-names: Eisold
+    given-names: Brian
+license: CC-BY-4.0
+version: "v1.0.0"
+date-released: "2026-12-24"
+repository-code: "https://github.com/jameshood118/littlewood-degree7-audit"

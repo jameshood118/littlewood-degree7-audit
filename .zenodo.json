@@ -1,0 +1,29 @@
+{
+  "title": "Degree 7 Littlewood Polynomial Classification (128-Case Candidate Review): Clean-Room Audit",
+  "description": "Independent clean-room computational verification repository for Brian Eisold's December 24, 2026 computational research checkpoint (round8): Degree-seven Littlewood square values, 128-case candidate classification. Provisional checkpoint — not a completed proof, priority claim, or peer-reviewed result.",
+  "upload_type": "dataset",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "Eisold, Brian",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Hood, James Jerrell",
+      "affiliation": "Saiph House LLC",
+      "type": "Researcher"
+    }
+  ],
+  "keywords": [
+    "Littlewood polynomials",
+    "degree 7",
+    "quadratic Chabauty",
+    "hyperelliptic curves",
+    "clean-room verification",
+    "computational number theory"
+  ],
+  "version": "v1.0.0"
+}
