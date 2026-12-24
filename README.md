@@ -1,5 +1,7 @@
 # Degree 7 Littlewood Polynomial Classification — Clean-Room Audit
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25611635.svg)](https://doi.org/10.5281/zenodo.25611635)
+
 > *"Match the box on the paper to the box on the screen."* — If the polynomial signs say `+-` all the way to degree 7, we don't take it on vibes. We put it in a bare-metal sandbox, run the Jacobian math cold, and see what survives the shredder.
 
 Independent clean-room computational verification repository for Brian Eisold's December 24, 2026 checkpoint: **Degree-seven Littlewood square values: 128-case candidate classification** (`round8`).
@@ -10,6 +12,7 @@ Independent clean-room computational verification repository for Brian Eisold's 
 * **Primary Author / Lead Inquiry:** Brian Eisold
 * **Red Team, Researcher & Project Archivist:** James Jerrell Hood (Saiph House LLC)
 * **Sibling Audit Repository (referenced by name only):** `stirling-triangular-audit`
+* **Zenodo Version DOI (v1.0.0):** `10.5281/zenodo.25611635` — https://doi.org/10.5281/zenodo.25611635
 * **Source Archive:** `audit/Eisold_Littlewood_Degree7_128_Case_Candidate_Review.zip`
 * **Archive SHA-256:** `6206cb7483cff75dd5780816a4b536d13ff632a8a61b403f3909f4c28be7a7eb`
 * **Author's Original Notes:** `audit/raw/README.md`
