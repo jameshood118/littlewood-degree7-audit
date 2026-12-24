@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<project_context_override id="LITTLEWOOD_DEGREE7_AUDIT" parent_master="SaiphHouse_Context.xml" version="1.0.0" last_audited="2026-12-24T13:16:00-05:00">
+  <metadata>
+    <owner>James Jerrell Hood (jameshood118)</owner>
+    <entity>Saiph House LLC (EIN: 42-4369705)</entity>
+    <storage_target>/home/jameshood118/projects/littlewood-degree7-audit/littlewood_degree7_audit_context.xml</storage_target>
+    <governance_standard>S.A.F.E.H.O.O.D. / Human OS Manifest v13.0.0 / Isaac Protocol / WCAG 2.2 AA</governance_standard>
+    <purpose>Clean-room computational verification repository for Brian Eisold's Degree 7 Littlewood polynomial 128-case candidate classification checkpoint (round8).</purpose>
+  </metadata>
+  <source_archive>
+    <filename>Eisold_Littlewood_Degree7_128_Case_Candidate_Review.zip</filename>
+    <sha256>6206cb7483cff75dd5780816a4b536d13ff632a8a61b403f3909f4c28be7a7eb</sha256>
+    <email_received>2026-12-24T16:22:57Z</email_received>
+    <author>Brian Eisold (b.g.eisold@gmail.com)</author>
+  </source_archive>
+  <open_seams>
+    <seam>Explicit rigorous precision bounds for omitted Frobenius expansion terms, rational primitives, eigenspace projections, and global height matrix inversion.</seam>
+    <seam>Independent review of geometric regular-model arguments and constant non-p local correction for +---+-++.</seam>
+    <seam>Prior Magma genus-3 rank upper bounds (round8/magma_genus3_ranks.txt).</seam>
+    <seam>Literature check prior to any novelty claim.</seam>
+  </open_seams>
+  <delta_log>
+    <entry version="1.0.0" timestamp="2026-12-24T13:16:00-05:00" task="REPO_INIT">Initialized repo on main with SSH signing, uv .venv (cypari2 2.2.4, cysignals 1.12.6, mpmath 1.3.0, numpy 2.5.5, sympy 1.14.0), precheck.sh gate, and unpacked archive (103 files).</entry>
+  </delta_log>
+</project_context_override>

@@ -1,0 +1,5 @@
+REPLAY PASS ++-+++++ M 525 coeff survivors 18 target modulus 25 root balls [(0, 0)]
+REPLAY PASS +++---++ M 525 coeff survivors 308 target modulus 25 root balls [(0, 0), (0, 625), (0, 1250), (0, 1875), (0, 2500)]
+REPLAY PASS +-+-++-+ M 735 coeff survivors 1350 target modulus 49 root balls [(0, 0)]
+REPLAY PASS +---+-++ M 165 coeff survivors 16 target modulus 5 root balls [(3, 0)]
+REPLAY PASS +-+-+--- M 3003 coeff survivors 240 target modulus 11 root balls [(2, 0)]

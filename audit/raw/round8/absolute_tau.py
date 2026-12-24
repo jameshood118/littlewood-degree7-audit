@@ -1,0 +1,192 @@
+"""Experimental local p-adic self-height from Frobenius and invariant double integration.
+References: Balakrishnan-Besser-Mueller arXiv:1302.2944, BBK arXiv:1004.4936;
+derivation of the antisymmetric Frobenius identity in README.
+"""
+from local_integrals import *
+from unit_root import cup,compute,mat
+from math import lcm
+import json
+def chop(A,n):
+    return sum(A.polcoef(j)*X**j for j in range(n+1)) if n>=0 else P(0)
+def exact_invmod(a,f):
+    A,B,c=P.gcdext(a,f); assert deg(c)==0
+    q=rem(A/c,f);assert rem(q*a,f)==1
+    return q
+def polyadd(A,B):return A+B
+def frobenius_functions(f,p,K,pr):
+    """F^*omega_i=sum_j F[j,i]omega_j+d(y*h_i), h_i=sum S_m/f^m."""
+    o=P(f'O({p}^{pr})');fp=P.deriv(f);iv=exact_invmod(fp,f)
+    E=eval(f,X**p)-f**p; assert vmin(E,p)>=1
+    B=[P(1)];powers=[P(1)]
+    for k in range(1,K):
+        B.append(-B[-1]*P(2*k-1)/(2*k));powers.append(powers[-1]*E)
+    M=(p-1)//2+p*(K-1)
+    H=[];rows=[]
+    for i in range(6):
+        H_i=[P(0) for _ in range(M+1)];R=P(0)
+        for k in reversed(range(K)):
+            A=p*B[k]*X**(p*(i+1)-1)*powers[k];A=sum((A.polcoef(j)+o)*X**j for j in range(deg(A)+1))
+            m=(p-1)//2+p*k
+            while m:
+                S0=rem(rem(A,f)*iv,f)
+                R0=quo(A-fp*S0,f)
+                den=2*m-1
+                H_i[m]-=S0/den
+                A=R0+2*P.deriv(S0)/den
+                m-=1
+            R+=A
+        for k in range(deg(R)-6,-1,-1):
+            a=R.polcoef(k+6)/(2*k+7)
+            R-=a*((2*k*X**(k-1)*f if k else 0)+X**k*fp)
+            assert R.polcoef(k+6)==0
+            R=chop(R,k+5);H_i[0]+=a*X**k
+        H.append(H_i);rows.append([R.polcoef(j) for j in range(6)])
+    return mat(rows).mattranspose(),H,M
+def evaluate_h(H,f,a):
+    z=eval(f,a)
+    return [sum(eval(h,a)/z**m for m,h in enumerate(hs)) for hs in H]
+def col(v):return P.Col(v)
+def Tdot(a,M,b):return (col(a).mattranspose()*M*col(b))[0]
+def frob_R(f,F,H,M,T,p,pr):
+    """R'= Xvec^T F T h + f h'^T T h. Return rational primitive terms and r/f log remainder."""
+    fp=P.deriv(f); iv=exact_invmod(fp,f)
+    ns=[]
+    for hs in H:
+        n=P(0)
+        for j,h in enumerate(hs):n=n*f+h
+        ns.append(n)
+    # h_i=ns_i/f^M. The cross-term h^T T h vanishes since T skew.
+    A=P(0);V=F*T
+    for i in range(6):
+        for j in range(6):
+            if V[i,j]!=0:A+=V[i,j]*X**i*ns[j]
+    A*=f**(M-1)
+    for i in range(6):
+        for j in range(i+1,6):
+            if T[i,j]!=0: A+=T[i,j]*(P.deriv(ns[i])*ns[j]-P.deriv(ns[j])*ns[i])
+    m=2*M-1
+    R=[P(0) for _ in range(m)]
+    while m>1:
+        S0=rem(rem(A,f)*iv,f)
+        R0=quo(A-fp*S0,f)
+        R[m-1]=-S0/(m-1)
+        A=R0+P.deriv(S0)/(m-1)
+        m-=1
+    q,r=P.divrem(A,f);R[0]=sum(q.polcoef(j)*X**(j+1)/(j+1) for j in range(deg(q)+1))
+    return R,r
+def log_trace(f,r,a,p,pr):
+    assert int(eval(f,a))%p!=0
+    o=P(f'O({p}^{pr})')
+    fp=P.deriv(f);iv=exact_invmod(fp,f)
+    # Use p-adic coefficients in the etale algebra (unramified at p).
+    z=P.Mod(a-X+o,f)
+    e=lcm(*[p**deg(q)-1 for q in P.factormod(f,p)[0]])
+    w=z**e-1; assert all(int(P.valuation(w.lift().polcoef(i),p))>=1 for i in range(deg(w.lift())+1) if w.lift().polcoef(i)!=0)
+    u=P.Mod(0,f);w0=P.Mod(1,f)
+    for j in range(1,pr+5):
+        w0*=w;u+=(-1)**(j+1)*w0/j
+    return P.trace(P.Mod(r*iv,f)*u/e)
+def normalize_constant(f,F,H,T):
+    """constant term at infinity of H^T T F^T I, t=x^(-1/2), y~t^-7."""
+    G=sum(f.polcoef(7-j)*X**j for j in range(8))
+    maxdeg=max(deg(hs[0]) for hs in H)
+    nmax=maxdeg+20
+    sqrtG=(G+P(f'O(x^{nmax})'))**P('1/2')
+    invsqrt=(G+P(f'O(x^{nmax})'))**P('-1/2')
+    # Only H horizontal and vertical m=1 can contribute const with I, whose min exponent is -5.
+    hs=[];ints=[]
+    for i in range(6):
+        Hh={}
+        for m in range(deg(H[i][0])+1):
+            h=H[i][0].polcoef(m)
+            for j in range(nmax):
+                e=-7-2*m+2*j
+                if e>5:break
+                Hh[e]=Hh.get(e,P(0))+h*sqrtG.polcoef(j)
+        for m in range(deg(H[i][1])+1):
+            h=H[i][1].polcoef(m)
+            for j in range(nmax):
+                e=7-2*m+2*j
+                if e>5:break
+                Hh[e]=Hh.get(e,P(0))+h*invsqrt.polcoef(j)
+        hs.append(Hh)
+        Ir={}
+        for j in range(nmax):
+            e=5-2*i+2*j
+            Ir[e]=-invsqrt.polcoef(j)/e
+        ints.append(Ir)
+    V=T*F.mattranspose()
+    return sum(h*V[i,j]*ints[j].get(-e,P(0)) for i in range(6) for j in range(6) for e,h in hs[i].items())
+def diff_coeff(f,x,y,L):
+    """Coefficients of omega_i in x+t."""
+    t=P('t');u=sum(f.polcoef(j)*(x+t)**j for j in range(8));u=1+sum(u.polcoef(j)/y**2*t**j for j in range(1,8));B=[P(1)]
+    for n in range(1,L):
+        B.append(-sum((2*n-j)*u.polcoef(j)*B[n-j] for j in range(1,min(n,7)+1))/(2*n))
+    return [[sum(comb(i,j)*x**(i-j)*B[n-j] for j in range(min(i,n)+1))/(2*y) for n in range(L)] for i in range(6)]
+def tiny_tensor(f,x,y,z,I,V,L):
+    """Integral x to z of omega^T V * (I+ integral_x^t omega)."""
+    delta=z-x
+    A=diff_coeff(f,x,y,L)
+    # dot product with I and double term only for total degree < L.
+    R=P(0)
+    for i in range(6):
+        for j in range(6):
+            if V[i,j]==0:continue
+            R+=V[i,j]*I[j]*sum(A[i][m]*delta**(m+1)/(m+1) for m in range(L))
+            R+=V[i,j]*sum(A[i][m]*A[j][n]*delta**(m+n+2)/(n+1)/(m+n+2) for m in range(L-1) for n in range(L-1-m))
+    return R
+def absolute(s,p,K,pr,k,points):
+    f=make_f(s);B=cup(f);T=B**-1
+    F,H,M=frobenius_functions(f,p,K,pr)
+    F0=P.hyperellpadicfrobenius(f,p,pr)
+    assert modzero(F-F0,p,k)
+    print('FROBENIUS',s,p,K,pr,'M',M,flush=True)
+    # Independently calculated single integrals; verify all evaluation primitives agree.
+    F2,I=integrals(f,p,K,pr,points)
+    assert modzero(F-F2,p,k)
+    R,r=frob_R(f,F,H,M,T,p,pr)
+    c=normalize_constant(f,F,H,T)
+    print('RATIONAL PRIMITIVE',s,'p-adic precisions',P.padicprec(r,p),P.padicprec(c,p),flush=True)
+    _,_,_,_,D=compute(s,p,max(24,pr),min(k+2,8))
+    U=mat([[int(i==j) for j in range(3)] for i in range(6)])
+    E=U*D.mattranspose() # tau = -Z - I^T E I
+    out=[]
+    for j,(x,y) in enumerate(points):
+        i0=[I[i,j] for i in range(6)]
+        h=[y*i for i in evaluate_h(H,f,x)]
+        rhs=Tdot(h,T*F.mattranspose(),i0)+sum(eval(a,x)/eval(f,x)**m for m,a in enumerate(R))+log_trace(f,r,x,p,pr)-c
+        dz=tiny_tensor(f,x,y,x**p,i0,T,16)
+        Z=(rhs-dz)/(1-p);tau=-Z-Tdot(i0,E,i0)
+        out.append(tau)
+        print('TAU',s,p,int(x),'precision',P.padicprec(tau,p),'value',tau,flush=True)
+    # Cross-check the changes in tau directly from the defining tiny double integral.
+    for a in range(len(points)):
+        for b in range(a+1,len(points)):
+            x,y=points[a];z,w=points[b]
+            if intmod(z-x,p,1) or intmod(w-y,p,1):continue
+            i0=[I[i,a] for i in range(6)]
+            d=-2*tiny_tensor(f,x,y,z,i0,E,16)
+            assert P.padicprec(out[b]-out[a]-d,p)>=k and intmod(out[b]-out[a]-d,p,k)==0,(out[b]-out[a]-d)
+            print('TINY CHECK',int(x),int(z),'mod',p**k,flush=True)
+    return out
+def main():
+    import sys
+    s=sys.argv[1] if len(sys.argv)>1 else '++-+++++'
+    p=int(sys.argv[2]) if len(sys.argv)>2 else 7
+    K=int(sys.argv[3]) if len(sys.argv)>3 else 6
+    pr=int(sys.argv[4]) if len(sys.argv)>4 else 45
+    k=int(sys.argv[5]) if len(sys.argv)>5 else 3
+    f=make_f(s);o=P(f'O({p}^{pr})')
+    points=points_for(f,p,pr)
+    # Add the point (0,1) and a nontrivial lift in its disk for testing.
+    if int(eval(f,0))==1:
+        points2=[(P(0),1+o),(P(p),P.sqrt(eval(f,p)+o))]
+        if intmod(points2[-1][1],p,1)!=1:points2[-1]=(points2[-1][0],-points2[-1][1])
+        points=points2+[q for q in points if int(q[0])%p]
+    else:
+        x,y=points[0];z=x+p;w=P.sqrt(eval(f,z)+o)
+        if intmod(w-y,p,1):w=-w
+        points.append((z,w))
+    vals=absolute(s,p,K,pr,k,points)
+    print('RESULT',s,p,K,pr,k,[intmod(v,p,k) for v in vals],flush=True)
+if __name__=='__main__': main()

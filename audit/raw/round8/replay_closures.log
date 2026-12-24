@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/6c7ed8874896/output/littlewood_round8/replay_closures.py", line 79, in <module>
+    for run in runs:replay(*run)
+                    ^^^^^^^^^^^^
+  File "/workspace/scratch/6c7ed8874896/output/littlewood_round8/replay_closures.py", line 47, in replay
+    assert M==int(start[3]) and len(C)==int(start[5])
+              ^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'M'

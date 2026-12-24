@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/6c7ed8874896/output/littlewood_round7/qc_roots.py", line 55, in <module>
+    root_info(sys.argv[1],int(sys.argv[2]),int(sys.argv[3]) if len(sys.argv)>3 else 10)
+  File "/workspace/scratch/6c7ed8874896/output/littlewood_round7/qc_roots.py", line 10, in root_info
+    A=run(s,p,K,pr,k)
+      ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/6c7ed8874896/output/littlewood_round7/global_heights.py", line 76, in run
+    f,F,H,F0,D,ds,targets,Is,records,chosen=find_data(s,p,K,pr,k,shift)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/6c7ed8874896/output/littlewood_round7/global_heights.py", line 55, in find_data
+    F0=P.hyperellpadicfrobenius(f,p,pr);assert modzero(F-F0,p,k+2)
+                                               ^^^^^^^^^^^^^^^^^^^
+AssertionError

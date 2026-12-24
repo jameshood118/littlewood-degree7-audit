@@ -1,0 +1,35 @@
+{
+  "candidate_total": 128,
+  "none": 124,
+  "isolated": [
+    {
+      "signs": "++----++",
+      "x": 7,
+      "abs_y": 960
+    },
+    {
+      "signs": "+---+-++",
+      "x": 3,
+      "abs_y": 34
+    }
+  ],
+  "infinite_families": [
+    {
+      "signs": "+-+--+-+",
+      "constraint": "x+1 square"
+    },
+    {
+      "signs": "++++----",
+      "constraint": "x-1 square"
+    }
+  ],
+  "new_candidate_closures": [
+    "++-+++++",
+    "+++---++",
+    "+-+-++-+",
+    "+---+-++",
+    "+-+-+---"
+  ],
+  "remaining_without_candidate_classification": 0,
+  "status": "provisional; analytic precision certification, geometry and prior computation audit remain"
+}

@@ -1,0 +1,5 @@
+SAT ++-+++++ 5 torsion 7 witnesses [19, 31, 61]
+LOG MATRIX ++-+++++ 5 det val 2 inverse loss 1
+QC COEFF ++-+++++ 5 2 roots {(1, 0, 0): [(0, 0)], (24, 0, 0): [(0, 0)], (7, 9, 18): [(0, 763)], (18, 16, 7): [(0, 763)]}
+INDEPENDENT LOG DET ++-+++++ 5 choice 0 2
+INDEPENDENT COEFF CHECK PASS ++-+++++ 5 2 root representatives 2

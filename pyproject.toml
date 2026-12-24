@@ -1,0 +1,5 @@
+[project]
+name = "littlewood-degree7-audit"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = []
