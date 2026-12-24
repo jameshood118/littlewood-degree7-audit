@@ -1,31 +1,35 @@
 # Degree 7 Littlewood Polynomial Classification — Clean-Room Audit
 
+> *"Match the box on the paper to the box on the screen."* — If the polynomial signs say `+-` all the way to degree 7, we don't take it on vibes. We put it in a bare-metal sandbox, run the Jacobian math cold, and see what survives the shredder.
+
 Independent clean-room computational verification repository for Brian Eisold's December 24, 2026 checkpoint: **Degree-seven Littlewood square values: 128-case candidate classification** (`round8`).
 
 **Status:** Provisional computational research checkpoint — not a completed proof, priority claim, or peer-reviewed result.
 
-## Provenance and Attribution
+## Provenance and Roles
 * **Primary Author / Lead Inquiry:** Brian Eisold
-* **Repository Organizer & Clean-Room Verification:** James Jerrell Hood (Saiph House LLC)
+* **Red Team, Researcher & Project Archivist:** James Jerrell Hood (Saiph House LLC)
+* **Sibling Audit Repository (referenced by name only):** `stirling-triangular-audit`
 * **Source Archive:** `audit/Eisold_Littlewood_Degree7_128_Case_Candidate_Review.zip`
-* **SHA-256:** `6206cb7483cff75dd5780816a4b536d13ff632a8a61b403f3909f4c28be7a7eb`
-* **Original Package Notes:** See `audit/raw/README.md` for full mathematical summary, verification notes, and remaining proof obligations.
+* **Archive SHA-256:** `6206cb7483cff75dd5780816a4b536d13ff632a8a61b403f3909f4c28be7a7eb`
+* **Author's Original Notes:** `audit/raw/README.md`
 
-## Candidate Classification (Monic, Integer x >= 3)
+## The 128-Case Candidate Classification (Monic, Integer x >= 3)
 * **124 of 128 sign patterns:** no square values.
 * **`++----++`:** only `x = 7`, `f(7) = 960^2`.
 * **`+---+-++`:** only `x = 3`, `f(3) = 34^2`.
 * **`+-+--+-+`:** `x + 1` square.
 * **`++++----`:** `x - 1` square.
 
-## Clean-Room Reproduction
-Run from `audit/raw/round8/` using the repository `.venv` (`sympy`, `numpy`, `cypari2`):
+## Clean-Room Verification Receipts (Ubuntu 24.04.3 LTS / WSL2)
+Environment: Python 3.12.3, `cypari2==2.2.4`, `cysignals==1.12.6`, `mpmath==1.3.0`, `numpy==2.5.5`, `sympy==1.14.0`.
 
-    ../../../.venv/bin/python replay_closures.py
-    ../../../.venv/bin/python compare_shifts.py
+* **`replay_closures.py`:** 5/5 `REPLAY PASS` — zero diff vs. `audit/raw/round8/replay_closures_fixed.log` (`logs/replay_closures_local.log`).
+* **`compare_shifts.py`:** 11/11 `SHIFT MATCH` — zero diff vs. `audit/raw/round8/compare_shifts.log` (`logs/compare_shifts_local.log`).
+* **`verify_coeffs.py`:** 9/9 `INDEPENDENT COEFF CHECK PASS` across all 100 primary root representatives (`2+42+30+3+4+4+5+4+6`) — zero diff vs. `audit/raw/round8/verify_*.log` baselines (`logs/verify_*_local.log`).
 
-## Open Proof Obligations
+## Open Proof Obligations (No Vibes Allowed)
 * Explicit rigorous precision estimates for omitted Frobenius expansion terms, rational primitives, eigenspace projections, and global height matrix inversion.
-* Independent review of geometric regular-model arguments for `+---+-++`.
-* Reproduction of prior Magma genus-3 rank bounds (`audit/raw/round8/magma_genus3_ranks.txt`) and earlier checkpoint descents.
+* Independent review of geometric regular-model arguments and constant non-p local correction for `+---+-++`.
+* Reproduction of prior Magma genus-3 rank upper bounds (`audit/raw/round8/magma_genus3_ranks.txt`) and earlier checkpoint descents.
 * Literature check prior to any novelty claim.
