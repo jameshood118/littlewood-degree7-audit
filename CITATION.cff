@@ -4,6 +4,7 @@ message: "If you use this audit repository or checkpoint data, please cite both 
 type: dataset
 authors:
   - family-names: Eisold
+  orcid: "https://orcid.org/0009-0000-7909-6807"
     given-names: Brian
 license: CC-BY-4.0
 version: "v1.0.0"
