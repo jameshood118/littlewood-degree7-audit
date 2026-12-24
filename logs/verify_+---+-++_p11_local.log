@@ -1,0 +1,5 @@
+SAT +---+-++ 11 torsion 5 witnesses [29, 109, 211]
+LOG MATRIX +---+-++ 11 det val 3 inverse loss 1
+QC COEFF +---+-++ 11 1 roots {(10, 10, 1): [(3, 0)], (1, 1, 10): [(3, 0)], (8, 6, 2): [(3, 133410)], (3, 5, 9): [(3, 133410)], (7, 3, 9): [(7, 6271)], (4, 8, 2): [(7, 6271)], (2, 3, 6): [(7, 95114)], (9, 8, 5): [(7, 95114)]}
+INDEPENDENT LOG DET +---+-++ 11 choice 0 0
+INDEPENDENT COEFF CHECK PASS +---+-++ 11 1 root representatives 4
