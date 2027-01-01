@@ -8,7 +8,7 @@ if find . -maxdepth 4 \( -name "*:Zone.Identifier" -o -name ".env*" -o -name "*.
 fi
 
 echo "[precheck] Validating *_context.xml files..."
-python3 - <<'PY'
+python3 - <<'PYXML'
 import glob, xml.etree.ElementTree as ET
 files = glob.glob("*_context.xml")
 if not files:
@@ -16,6 +16,22 @@ if not files:
 for f in files:
     ET.parse(f)
     print(f"  XML_OK: {f}")
-PY
+PYXML
+
+if [ -x ".venv/bin/ruff" ]; then
+  RUFF=".venv/bin/ruff"
+elif command -v ruff >/dev/null 2>&1; then
+  RUFF="$(command -v ruff)"
+else
+  RUFF=""
+fi
+
+if [ -n "$RUFF" ]; then
+  echo "[precheck] Running ruff check and ruff format --check..."
+  "$RUFF" check --exclude audit/raw .
+  "$RUFF" format --check --exclude audit/raw .
+else
+  echo "[precheck] WARN: ruff not installed; skipping Python lint/format check." >&2
+fi
 
 echo "[precheck] PASS"
