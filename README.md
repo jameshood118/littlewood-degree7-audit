@@ -36,3 +36,7 @@ Environment: Python 3.12.3, `cypari2==2.2.4`, `cysignals==1.12.6`, `mpmath==1.3.
 * Independent review of geometric regular-model arguments and constant non-p local correction for `+---+-++`.
 * Reproduction of prior Magma genus-3 rank upper bounds (`audit/raw/round8/magma_genus3_ranks.txt`) and earlier checkpoint descents.
 * Literature check prior to any novelty claim.
+
+## AI-Assistance Disclosure
+
+This repository archives an AI-assisted mathematical research checkpoint prepared by **Brian Eisold** (primary author) with assistance from his customized ChatGPT instance (**Atlas**), used as an external working-memory and drafting tool. Clean-room computational replay, provenance hardening, and archival packaging were performed by **James Jerrell Hood** (Saiph House LLC) under manual terminal custody. AI systems are **not** listed as coauthors and do not substitute for independent human specialist peer review (such as external Magma verification).
